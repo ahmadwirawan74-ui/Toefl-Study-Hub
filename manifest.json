@@ -1,0 +1,10 @@
+{
+  "id": "toefl-study-hub",
+  "name": "TOEFL Study Hub",
+  "version": "1.3.0",
+  "minAppVersion": "1.4.0",
+  "description": "Belajar TOEFL ITP, iBT 2026 & IELTS Academic offline: flashcard FSRS beraudio, 16 tense, latihan 4 skill, mock test, estimasi skor, info syarat beasiswa S2/S3, dan tampilan MedPro.",
+  "author": "Wira",
+  "isDesktopOnly": false,
+  "authorUrl": "https://github.com/ahmadwirawan74-ui"
+}

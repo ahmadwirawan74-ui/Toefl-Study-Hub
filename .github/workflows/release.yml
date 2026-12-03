@@ -1,0 +1,48 @@
+name: Release
+
+# Jalankan dengan mendorong tag yang SAMA PERSIS dengan versi di manifest.json (tanpa "v"),
+# misalnya:  git tag 1.3.0 && git push origin 1.3.0
+on:
+  push:
+    tags:
+      - "*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Cek tag = versi manifest
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VER=$(node -p "require('./manifest.json').version")
+          if [ "$TAG" != "$VER" ]; then
+            echo "::error::Tag $TAG tidak sama dengan versi manifest.json ($VER)"; exit 1
+          fi
+
+      - run: npm ci
+      - run: npm test
+
+      - name: Paket zip untuk pemasangan manual
+        run: |
+          mkdir -p toefl-study-hub
+          cp dist/main.js dist/manifest.json dist/styles.css toefl-study-hub/
+          zip -r "toefl-study-hub-${GITHUB_REF_NAME}.zip" toefl-study-hub
+
+      - name: Buat GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "TOEFL Study Hub $GITHUB_REF_NAME" \
+            --notes "Lihat CHANGELOG.md untuk daftar perubahan. Pasang lewat BRAT atau unduh zip di bawah." \
+            dist/main.js dist/manifest.json dist/styles.css "toefl-study-hub-${GITHUB_REF_NAME}.zip"

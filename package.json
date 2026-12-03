@@ -1,0 +1,28 @@
+{
+  "name": "toefl-study-hub",
+  "version": "1.3.0",
+  "description": "Belajar TOEFL ITP, iBT 2026 & IELTS Academic offline: flashcard FSRS beraudio, 16 tense, latihan 4 skill, mock test, estimasi skor, info syarat beasiswa S2/S3, dan tampilan MedPro.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node test/run.js",
+    "version": "node version-bump.mjs && git add manifest.json versions.json"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "toefl",
+    "ielts",
+    "flashcard",
+    "fsrs",
+    "english"
+  ],
+  "author": "Wira",
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "jsdom": "^25.0.1"
+  },
+  "private": true,
+  "type": "commonjs"
+}

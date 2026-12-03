@@ -1,0 +1,17 @@
+# dependensi & hasil build
+node_modules/
+dist/
+*.zip
+
+# data pribadi pengguna (progres, rekaman, tulisan) — jangan pernah diunggah
+data.json
+
+# pratinjau
+test/preview/bundle.js
+test/preview/shots/
+
+# sistem
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
